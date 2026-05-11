@@ -7,6 +7,12 @@
   <!-- -*- extra stuff goes here -*- -->
 
     <permission
+        id="conasems.redacao.AddMarcacao"
+        title="conasems.redacao: Add Marcacao"
+    />
+
+
+    <permission
         id="conasems.redacao.AddPauta"
         title="conasems.redacao: Add Pauta"
     />
