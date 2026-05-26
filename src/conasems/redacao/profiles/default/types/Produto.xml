@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<object name="Produto"
+        meta_type="Dexterity FTI"
+        xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+        i18n:domain="conasems.redacao">
+
+  <property name="title">Produto</property>
+  <property name="description">Produto derivado de uma pauta.</property>
+  <property name="icon_expr">string:${portal_url}/document_icon.png</property>
+  <property name="factory">Produto</property>
+  <property name="global_allow">False</property>
+  <property name="filter_content_types">True</property>
+
+  <property name="allowed_content_types">
+    <element value="Tarefa"/>
+  </property>
+
+  <property name="allow_discussion">False</property>
+  <property name="klass">conasems.redacao.content.produto.Produto</property>
+  <property name="schema">conasems.redacao.content.produto.IProduto</property>
+
+  <property name="behaviors">
+    <element value="plone.app.content.interfaces.INameFromTitle"/>
+    <!-- <element value="plone.app.dexterity.behaviors.metadata.IBasic"/> -->
+  </property>
+
+  <property name="default_view">view</property>
+  <property name="view_methods">
+    <element value="view"/>
+  </property>
+
+  <property name="default_view_fallback">False</property>
+  <property name="add_permission">cmf.AddPortalContent</property>
+
+</object>

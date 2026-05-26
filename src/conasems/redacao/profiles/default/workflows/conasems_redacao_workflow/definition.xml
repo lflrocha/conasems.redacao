@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<dc-workflow
+    workflow_id="conasems_redacao_workflow"
+    title="Workflow Redação CONASEMS"
+    state_variable="review_state"
+    initial_state="sugestao">
+
+  <!-- ESTADOS -->
+
+  <state state_id="sugestao" title="Sugestão">
+    <exit-transition transition_id="colocar_em_pauta" />
+  </state>
+
+  <state state_id="em_pauta" title="Em pauta">
+    <exit-transition transition_id="arquivar" />
+    <exit-transition transition_id="voltar_sugestao" />
+  </state>
+
+  <state state_id="arquivada" title="Arquivada">
+    <exit-transition transition_id="reabrir_sugestao" />
+  </state>
+
+  <!-- TRANSIÇÕES -->
+
+  <transition transition_id="colocar_em_pauta"
+              title="Colocar em pauta"
+              new_state="em_pauta"
+              trigger="USER"
+              before_script=""
+              after_script="">
+    <action url="%(content_url)s/content_status_modify?workflow_action=colocar_em_pauta"
+            category="workflow"
+            icon="">Colocar em pauta</action>
+    <guard></guard>
+  </transition>
+
+  <transition transition_id="arquivar"
+              title="Arquivar"
+              new_state="arquivada"
+              trigger="USER"
+              before_script=""
+              after_script="">
+    <action url="%(content_url)s/content_status_modify?workflow_action=arquivar"
+            category="workflow"
+            icon="">Arquivar</action>
+    <guard></guard>
+  </transition>
+
+  <transition transition_id="voltar_sugestao"
+              title="Voltar para sugestão"
+              new_state="sugestao"
+              trigger="USER"
+              before_script=""
+              after_script="">
+    <action url="%(content_url)s/content_status_modify?workflow_action=voltar_sugestao"
+            category="workflow"
+            icon="">Voltar para sugestão</action>
+    <guard></guard>
+  </transition>
+
+  <transition transition_id="reabrir_sugestao"
+              title="Reabrir como sugestão"
+              new_state="sugestao"
+              trigger="USER"
+              before_script=""
+              after_script="">
+    <action url="%(content_url)s/content_status_modify?workflow_action=reabrir_sugestao"
+            category="workflow"
+            icon="">Reabrir como sugestão</action>
+    <guard></guard>
+  </transition>
+
+</dc-workflow>

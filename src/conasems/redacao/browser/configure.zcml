@@ -18,4 +18,71 @@
       directory="static"
       />
 
+  <browser:resourceDirectory
+      name="conasems.redacao"
+      directory="static"
+  />
+
+  <browser:page
+      name="view"
+      for="conasems.redacao.content.pauta.IPauta"
+      class=".pauta_view.PautaView"
+      template="templates/pauta_view.pt"
+      permission="zope2.View"
+      />
+
+  <browser:page
+      name="add_marcacao"
+      for="conasems.redacao.content.pauta.IPauta"
+      class=".marcacao_forms.MarcacaoAddView"
+      permission="zope2.View"
+  />
+
+  <browser:page
+      name="edit"
+      for="conasems.redacao.content.marcacao.IMarcacao"
+      class=".marcacao_forms.MarcacaoEditForm"
+      permission="zope2.View"
+  />
+
+
+  <browser:page
+      name="pautas-do-dia"
+      for="Products.CMFCore.interfaces._content.IFolderish"
+      class=".pautas_dia.PautasDiaView"
+      template="templates/pautas_dia.pt"
+      permission="zope2.View"
+      />
+
+  <browser:page
+      name="minhas-pautas"
+      for="Products.CMFPlone.interfaces.IPloneSiteRoot"
+      class=".minhas_pautas.MinhasPautasView"
+      template="templates/minhas_pautas.pt"
+      permission="zope2.View"
+  />
+
+  <browser:page
+      name="calendario"
+      for="Products.CMFPlone.interfaces.IPloneSiteRoot"
+      class=".pautas_calendar.PautasCalendarView"
+      template="templates/pautas_calendar.pt"
+      permission="zope2.View"
+  />
+
+  <browser:page
+      name="pautas_json"
+      for="Products.CMFPlone.interfaces.IPloneSiteRoot"
+      class=".pautas_json.PautasJsonView"
+      permission="zope2.View"
+  />
+
+  <browser:page
+      name="redacao-settings"
+      for="Products.CMFPlone.interfaces.IPloneSiteRoot"
+      class="conasems.redacao.controlpanel.RedacaoSettingsControlPanel"
+      permission="zope2.View"
+  />
+
+
 </configure>

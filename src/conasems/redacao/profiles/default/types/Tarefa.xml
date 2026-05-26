@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<object name="Tarefa"
+        meta_type="Dexterity FTI"
+        xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+        i18n:domain="conasems.redacao">
+
+  <property name="title">Tarefa</property>
+  <property name="description">Tarefa relacionada a um produto.</property>
+  <property name="icon_expr">string:${portal_url}/document_icon.png</property>
+  <property name="factory">Tarefa</property>
+  <property name="global_allow">False</property>
+  <property name="filter_content_types">False</property>
+  <property name="allowed_content_types"></property>
+  <property name="allow_discussion">False</property>
+
+  <property name="klass">conasems.redacao.content.tarefa.Tarefa</property>
+  <property name="schema">conasems.redacao.content.tarefa.ITarefa</property>
+
+  <property name="behaviors">
+    <element value="plone.app.content.interfaces.INameFromTitle"/>
+    <element value="plone.app.dexterity.behaviors.metadata.IBasic"/>
+  </property>
+
+  <property name="default_view">view</property>
+  <property name="view_methods">
+    <element value="view"/>
+  </property>
+
+  <property name="default_view_fallback">False</property>
+  <property name="add_permission">cmf.AddPortalContent</property>
+
+</object>

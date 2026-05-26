@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<object name="portal_workflow">
+
+  <object name="conasems_redacao_workflow"
+          meta_type="Workflow" />
+  <object name="conasems_marcacao_workflow"
+          meta_type="Workflow" />
+
+  <bindings>
+    <type type_id="Pauta">
+      <bound-workflow workflow_id="conasems_redacao_workflow" />
+    </type>
+    <type type_id="Marcacao">
+      <bound-workflow workflow_id="conasems_marcacao_workflow" />
+    </type>
+  </bindings>
+
+
+</object>

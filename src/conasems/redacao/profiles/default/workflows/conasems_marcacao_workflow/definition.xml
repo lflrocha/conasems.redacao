@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<dc-workflow
+    workflow_id="conasems_marcacao_workflow"
+    title="Workflow Marcação CONASEMS"
+    state_variable="review_state"
+    initial_state="planejado">
+
+  <!-- ESTADOS -->
+
+  <state state_id="planejado" title="Planejado">
+    <exit-transition transition_id="agendar" />
+  </state>
+
+  <state state_id="agendado" title="Agendado">
+    <exit-transition transition_id="realizar" />
+    <exit-transition transition_id="voltar_planejado" />
+  </state>
+
+  <state state_id="realizado" title="Realizado">
+    <exit-transition transition_id="voltar_agendado" />
+  </state>
+
+  <!-- TRANSIÇÕES -->
+
+  <transition transition_id="agendar"
+              title="Agendar"
+              new_state="agendado"
+              trigger="USER"
+              before_script=""
+              after_script="">
+    <action url="%(content_url)s/content_status_modify?workflow_action=agendar"
+            category="workflow"
+            icon="">Agendar</action>
+    <guard></guard>
+  </transition>
+
+  <transition transition_id="realizar"
+              title="Marcar como realizado"
+              new_state="realizado"
+              trigger="USER"
+              before_script=""
+              after_script="">
+    <action url="%(content_url)s/content_status_modify?workflow_action=realizar"
+            category="workflow"
+            icon="">Marcar como realizado</action>
+    <guard></guard>
+  </transition>
+
+  <transition transition_id="voltar_planejado"
+              title="Voltar para planejado"
+              new_state="planejado"
+              trigger="USER"
+              before_script=""
+              after_script="">
+    <action url="%(content_url)s/content_status_modify?workflow_action=voltar_planejado"
+            category="workflow"
+            icon="">Voltar para planejado</action>
+    <guard></guard>
+  </transition>
+
+  <transition transition_id="voltar_agendado"
+              title="Voltar para agendado"
+              new_state="agendado"
+              trigger="USER"
+              before_script=""
+              after_script="">
+    <action url="%(content_url)s/content_status_modify?workflow_action=voltar_agendado"
+            category="workflow"
+            icon="">Voltar para agendado</action>
+    <guard></guard>
+  </transition>
+
+</dc-workflow>

@@ -1,0 +1,139 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      metal:use-macro="context/main_template/macros/master">
+
+<body>
+
+<metal:main fill-slot="main">
+
+  <link rel="stylesheet"
+        tal:attributes="href string:${portal_url}/++resource++conasems.redacao/redacao.css" />
+
+  <section class="minhas-pautas-page">
+
+    <header class="pautas-topo minhas-pautas-topo">
+      <div>
+        <h1>Minhas pautas</h1>
+        <p>Pautas em pauta relacionadas ao seu usuário.</p>
+      </div>
+
+      <div class="pautas-acoes">
+        <a class="pauta-btn btn-novo"
+           tal:attributes="href string:${context/absolute_url}/pautas/++add++Pauta">
+          Nova pauta
+        </a>
+      </div>
+    </header>
+
+    <div class="minhas-pautas-lista"
+         tal:define="pautas view/pautas">
+
+      <p class="pautas-vazio"
+         tal:condition="not:pautas">
+        Você não tem pautas em pauta vinculadas ao seu usuário.
+      </p>
+
+      <article class="minha-pauta-card"
+               tal:repeat="pauta pautas">
+
+        <div class="minha-pauta-card-topo">
+
+          <div class="minha-pauta-card-titulo">
+            <span class="pauta-card-funcao"
+                  tal:content="python:view.minha_funcao(pauta)">
+              Minha função
+            </span>
+
+            <h2>
+              <a tal:attributes="href pauta/absolute_url"
+                 tal:content="pauta/Title">
+                Título da pauta
+              </a>
+            </h2>
+
+            <p class="pauta-descricao"
+               tal:condition="pauta/Description"
+               tal:content="pauta/Description">
+              Descrição da pauta
+            </p>
+          </div>
+
+          <div class="minha-pauta-card-acoes">
+            <span tal:attributes="class python:'pauta-status pauta-status-' + view.workflow_state(pauta)"
+                  tal:content="python:view.workflow_title(pauta)">
+              Em pauta
+            </span>
+
+            <a class="pauta-btn btn-editar"
+               tal:attributes="href pauta/absolute_url">
+              Abrir
+            </a>
+          </div>
+
+        </div>
+
+        <div class="minha-pauta-meta">
+
+          <div class="pauta-meta-item"
+               tal:condition="python:getattr(pauta, 'data', None)">
+            <strong>Data</strong>
+            <span tal:content="python:view.format_datetime_br(pauta.data)">
+              11/07/2026 15:00
+            </span>
+          </div>
+
+          <div class="pauta-meta-item"
+               tal:condition="python:getattr(pauta, 'produtor', None)">
+            <strong>Produtor</strong>
+            <span tal:content="python:view.user_fullname(pauta.produtor)">
+              Nome do produtor
+            </span>
+          </div>
+
+          <div class="pauta-meta-item"
+               tal:condition="python:getattr(pauta, 'reporter', None)">
+            <strong>Repórter</strong>
+            <span tal:content="python:view.user_fullname(pauta.reporter)">
+              Nome do repórter
+            </span>
+          </div>
+
+        </div>
+
+        <div class="minha-pauta-tarefas"
+             tal:define="tarefas python:view.minhas_tarefas(pauta)">
+
+          <h3>O que eu tenho que fazer</h3>
+
+          <ul>
+            <li tal:repeat="tarefa tarefas">
+              <span class="tarefa-tipo"
+                    tal:content="tarefa/tipo">
+                Tipo
+              </span>
+
+              <a tal:attributes="href tarefa/url"
+                 tal:content="tarefa/titulo">
+                Item relacionado
+              </a>
+
+              <span class="tarefa-texto"
+                    tal:content="tarefa/texto">
+                Descrição da tarefa
+              </span>
+            </li>
+          </ul>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+</metal:main>
+
+</body>
+</html>

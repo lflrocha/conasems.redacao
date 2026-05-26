@@ -1,62 +1,72 @@
 # -*- coding: utf-8 -*-
-# from plone.app.textfield import RichText
-# from plone.autoform import directives
-from plone.dexterity.content import Item
 
-# from plone.namedfile import field as namedfile
+from plone.autoform.interfaces import IFormFieldProvider
 from plone.supermodel import model
-
-# from plone.supermodel.directives import fieldset
-# from z3c.form.browser.radio import RadioFieldWidget
-# from zope import schema
+from zope import schema
 from zope.interface import implementer
+from zope.interface import provider
+from plone.dexterity.content import Item
+from plone.app.z3cform.widget import DatetimeFieldWidget
+from plone.autoform import directives
+from zope.schema.interfaces import IContextAwareDefaultFactory
 
-
+from Acquisition import aq_parent
 # from conasems.redacao import _
 
+@provider(IContextAwareDefaultFactory)
+def default_data(context):
+    parent = context
 
+    if getattr(parent, "portal_type", None) != "Pauta":
+        parent = aq_parent(context)
+
+    return getattr(parent, "data", None)
+
+
+@provider(IContextAwareDefaultFactory)
+def default_reporter(context):
+    parent = context
+
+    if getattr(parent, "portal_type", None) != "Pauta":
+        parent = aq_parent(context)
+
+    return getattr(parent, "reporter", u"")
+
+
+@provider(IFormFieldProvider)
 class IMarcacao(model.Schema):
     """Marker interface and Dexterity Python Schema for Marcacao"""
 
-    # If you want, you can load a xml model created TTW here
-    # and customize it in Python:
+    title = schema.TextLine(
+        title=u"Entrevistado",
+        required=True,
+    )
 
-    # model.load('marcacao.xml')
+    credito = schema.TextLine(
+        title=u"Crédito do entrevistado",
+        required=False,
+    )
 
-    # directives.widget(level=RadioFieldWidget)
-    # level = schema.Choice(
-    #     title=_(u'Sponsoring Level'),
-    #     vocabulary=LevelVocabulary,
-    #     required=True
-    # )
+    data = schema.Datetime(
+        title=u"Data e hora",
+        required=False,
+        defaultFactory=default_data,
+    )
 
-    # text = RichText(
-    #     title=_(u'Text'),
-    #     required=False
-    # )
+    reporter = schema.TextLine(
+        title=u"Repórter",
+        required=False,
+        defaultFactory=default_reporter,
+    )
+    local = schema.TextLine(
+        title=u"Local",
+        required=False,
+    )
 
-    # url = schema.URI(
-    #     title=_(u'Link'),
-    #     required=False
-    # )
-
-    # fieldset('Images', fields=['logo', 'advertisement'])
-    # logo = namedfile.NamedBlobImage(
-    #     title=_(u'Logo'),
-    #     required=False,
-    # )
-
-    # advertisement = namedfile.NamedBlobImage(
-    #     title=_(u'Advertisement (Gold-sponsors and above)'),
-    #     required=False,
-    # )
-
-    # directives.read_permission(notes='cmf.ManagePortal')
-    # directives.write_permission(notes='cmf.ManagePortal')
-    # notes = RichText(
-    #     title=_(u'Secret Notes (only for site-admins)'),
-    #     required=False
-    # )
+    observacoes = schema.Text(
+        title=u"Observações",
+        required=False,
+    )
 
 
 @implementer(IMarcacao)

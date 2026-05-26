@@ -1,62 +1,68 @@
 # -*- coding: utf-8 -*-
-# from plone.app.textfield import RichText
-# from plone.autoform import directives
 from plone.dexterity.content import Container
-
-# from plone.namedfile import field as namedfile
-from plone.supermodel import model
-
-# from plone.supermodel.directives import fieldset
-# from z3c.form.browser.radio import RadioFieldWidget
-# from zope import schema
 from zope.interface import implementer
 
+from plone.autoform import directives
+from plone.supermodel import model
+from z3c.form.browser.orderedselect import OrderedSelectFieldWidget
+from zope import schema
 
-# from conasems.redacao import _
+from z3c.form.browser.select import SelectFieldWidget
 
+from zope.schema.vocabulary import SimpleVocabulary
 
 class IPauta(model.Schema):
-    """Marker interface and Dexterity Python Schema for Pauta"""
+    """Pauta jornalística."""
 
-    # If you want, you can load a xml model created TTW here
-    # and customize it in Python:
+    title = schema.TextLine(
+        title=u"Título da pauta",
+        required=True,
+    )
 
-    # model.load('pauta.xml')
+    data = schema.Datetime(
+        title=u"Data e hora",
+        required=True,
+    )
 
-    # directives.widget(level=RadioFieldWidget)
-    # level = schema.Choice(
-    #     title=_(u'Sponsoring Level'),
-    #     vocabulary=LevelVocabulary,
-    #     required=True
-    # )
+    directives.widget("produtor", SelectFieldWidget)
+    produtor = schema.Choice(
+        title=u"Produtor",
+        vocabulary="plone.app.vocabularies.Users",
+        required=False,
+    )
 
-    # text = RichText(
-    #     title=_(u'Text'),
-    #     required=False
-    # )
+    directives.widget("reporter", SelectFieldWidget)
+    reporter = schema.Choice(
+        title=u"Repórter",
+        vocabulary="plone.app.vocabularies.Users",
+        required=False,
+    )
 
-    # url = schema.URI(
-    #     title=_(u'Link'),
-    #     required=False
-    # )
+    tipo = schema.Choice(
+        title=u"Tipo",
+        description=u"Tipo da matéria ou formato de produção.",
+        vocabulary="conasems.redacao.tipos_pauta",
+        required=True,
+    )
 
-    # fieldset('Images', fields=['logo', 'advertisement'])
-    # logo = namedfile.NamedBlobImage(
-    #     title=_(u'Logo'),
-    #     required=False,
-    # )
+    pauta = schema.Text(
+        title=u"Pauta",
+        required=True,
+    )
 
-    # advertisement = namedfile.NamedBlobImage(
-    #     title=_(u'Advertisement (Gold-sponsors and above)'),
-    #     required=False,
-    # )
+    enfoque = schema.Text(
+        title=u"Enfoque",
+        required=False,
+    )
 
-    # directives.read_permission(notes='cmf.ManagePortal')
-    # directives.write_permission(notes='cmf.ManagePortal')
-    # notes = RichText(
-    #     title=_(u'Secret Notes (only for site-admins)'),
-    #     required=False
-    # )
+    contexto = schema.Text(
+        title=u"Contexto",
+        required=False,
+    )
+    observacoes = schema.Text(
+        title=u"Observações",
+        required=False,
+    )
 
 
 @implementer(IPauta)

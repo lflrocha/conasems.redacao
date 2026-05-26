@@ -1,0 +1,286 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:tal="http://xml.zope.org/namespaces/tal" metal:use-macro="context/main_template/macros/master">
+
+<body>
+
+  <metal:main fill-slot="main">
+
+    <link rel="stylesheet" tal:attributes="href string:${portal_url}/++resource++conasems.redacao/redacao.css" />
+
+    <article class="pauta-view">
+
+      <div class="pauta-header">
+
+        <h1 tal:content="context/title">
+          Título
+        </h1>
+
+        <span class="pauta-status" tal:attributes="class python:'pauta-status pauta-status-' + view.workflow_state()" tal:content="python:view.workflow_title()">
+          Produção
+        </span>
+
+      </div>
+
+      <div class="pauta-meta">
+
+        <div class="pauta-meta-item" tal:condition="context/data">
+          <span class="pauta-meta-label">Data</span>
+          <span class="pauta-meta-value" tal:content="python:view.formata_data_hora(context)">
+            Data
+          </span>
+        </div>
+
+        <div class="pauta-meta-item" tal:condition="context/produtor">
+          <span class="pauta-meta-label">Produtor</span>
+          <span class="pauta-meta-value" tal:content="python:view.user_fullname(context.produtor)">
+            Produtor
+          </span>
+        </div>
+
+        <div class="pauta-meta-item" tal:condition="context/reporter">
+          <span class="pauta-meta-label">Repórter</span>
+          <span class="pauta-meta-value" tal:content="python:view.user_fullname(context.reporter)">
+            Repórter
+          </span>
+        </div>
+
+        <div class="pauta-meta-item" tal:condition="context/tipo">
+          <span class="pauta-meta-label">Tipo</span>
+          <span class="pauta-meta-value" tal:content="context/tipo">
+            Tipo
+          </span>
+        </div>
+
+      </div>
+
+
+
+      <section class="pauta-section" tal:condition="context/pauta">
+        <h2>Pauta</h2>
+        <p tal:content="context/pauta">Pauta</p>
+      </section>
+
+      <section class="pauta-section" tal:condition="context/enfoque">
+        <h2>Enfoque</h2>
+        <p tal:content="context/enfoque">Enfoque</p>
+      </section>
+
+      <section class="pauta-section" tal:condition="context/contexto">
+        <h2>Contexto</h2>
+        <p tal:content="context/contexto">Contexto</p>
+      </section>
+
+      <section class="pauta-section" tal:condition="context/observacoes">
+        <h2>Observações</h2>
+        <p tal:content="context/observacoes">Observações</p>
+      </section>
+
+
+      <section class="pauta-section pauta-marcacoes">
+
+        <div class="pauta-section-topo">
+          <h2>Marcações</h2>
+
+          <a class="pauta-btn btn-novo  pat-plone-modal"
+            data-pat-plone-modal="width: 90%; height: 90%;"
+             tal:attributes="href string:${context/absolute_url}/++add++Marcacao?came_from=${context/absolute_url}">
+            Nova marcação
+          </a>
+        </div>
+
+        <div class="marcacoes-lista" tal:condition="view/marcacoes">
+
+          <div class="marcacao-card"
+               tal:repeat="marcacao view/marcacoes">
+
+            <div class="marcacao-numero"
+                 tal:content="repeat/marcacao/number">
+              1
+            </div>
+
+            <div class="marcacao-conteudo">
+
+              <div class="marcacao-topo">
+                <h3 class="marcacao-titulo">
+                  <a tal:attributes="href marcacao/absolute_url"
+                     tal:content="marcacao/title">
+                    Marcação
+                  </a>
+                </h3>
+
+                <div class="marcacao-acoes">
+                  <a class="pauta-btn btn-editar pat-plone-modal"
+                    data-pat-plone-modal="width: 90%; height: 90%;"
+                     tal:attributes="href string:${marcacao/absolute_url}/edit">
+                    Editar
+                  </a>
+
+                  <a class="pauta-btn btn-excluir pat-plone-modal"
+                    data-pat-plone-modal="width: 90%; height: 90%;"
+                     tal:attributes="href string:${marcacao/absolute_url}/delete_confirmation">
+                    Excluir
+                  </a>
+                </div>
+              </div>
+
+              <div class="marcacao-info marcacao-info-editorial">
+
+                <div class="marcacao-info-item" tal:condition="marcacao/reporter">
+                  <strong>Repórter</strong>
+                  <span tal:content="marcacao/reporter">Repórter</span>
+                </div>
+
+                <div class="marcacao-info-item" tal:condition="marcacao/data">
+                  <strong>Data</strong>
+                  <span tal:content="python:view.formata_data_hora(marcacao)">Data</span>
+                </div>
+
+                <div class="marcacao-info-item" tal:condition="marcacao/local">
+                  <strong>Local</strong>
+                  <span tal:content="marcacao/local">Local</span>
+                </div>
+
+              </div>
+
+              <div class="marcacao-info-item marcacao-observacoes"
+                   tal:condition="marcacao/observacoes">
+
+                <strong>Observações</strong>
+
+                <details class="marcacao-observacoes-details">
+
+                  <summary>
+                    <span class="marcacao-observacoes-preview"
+                          tal:content="marcacao/observacoes">
+                      Observações
+                    </span>
+                  </summary>
+
+                  <div class="marcacao-observacoes-conteudo"
+                       tal:content="marcacao/observacoes">
+                    Observações completas
+                  </div>
+
+                </details>
+
+              </div>
+
+
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <section class="pauta-section pauta-produtos">
+
+        <div class="pauta-section-topo">
+          <h2>Produtos</h2>
+
+          <a class="pauta-btn btn-novo pat-plone-modal"
+            data-pat-plone-modal="width: 90%; height: 90%;"
+             tal:attributes="href string:${context/absolute_url}/++add++Produto?came_from=${context/absolute_url}">
+            Novo produto
+          </a>
+        </div>
+
+        <div class="pauta-produtos-lista" tal:condition="view/produtos">
+
+          <article class="pauta-produto-card"
+                   tal:repeat="produto view/produtos">
+
+            <div class="produto-numero"
+                 tal:content="repeat/produto/number">
+              1
+            </div>
+
+            <div class="produto-conteudo">
+
+              <div class="pauta-produto-topo">
+                <h3>
+                  <a tal:attributes="href produto/absolute_url"
+                     tal:content="produto/title">
+                    Marcação
+                  </a>
+                </h3>
+
+                <div class="pauta-produto-acoes">
+                  <a class="pauta-btn btn-editar pat-plone-modal"
+                    data-pat-plone-modal="width: 90%; height: 90%;"
+                     tal:attributes="href string:${produto/absolute_url}/edit">
+                    Editar
+                  </a>
+
+                  <a class="pauta-btn btn-excluir pat-plone-modal"
+                    data-pat-plone-modal="width: 90%; height: 90%;"
+                     tal:attributes="href string:${produto/absolute_url}/delete_confirmation">
+                    Excluir
+                  </a>
+                </div>
+              </div>
+
+                <div class="pauta-produto-meta">
+
+                  <div class="pauta-produto-meta-item"
+                       tal:condition="produto/prazo">
+                    <strong>Prazo</strong>
+                    <span tal:content="python:view.formata_prazo(produto)">
+                      Prazo
+                    </span>
+                  </div>
+
+                  <div class="pauta-produto-meta-item">
+                    <strong>Canais</strong>
+                    <span tal:condition="produto/canais_veiculacao">
+                      <span tal:repeat="canal produto/canais_veiculacao">
+                        <span tal:content="canal">Canal</span><span tal:condition="not: repeat/canal/end">, </span>
+                      </span>
+                    </span>
+                    <span tal:condition="not: produto/canais_veiculacao">
+                      —
+                    </span>
+                  </div>
+
+                <div class="pauta-produto-meta-item">
+                  <strong>Editor texto:</strong>
+                  <span tal:content="python:view.user_fullname(produto.editor_texto)">—</span>
+                </div>
+
+                <div class="pauta-produto-meta-item">
+                  <strong>Editor imagem:</strong>
+                  <span tal:content="python:view.user_fullname(produto.editor_imagem)">—</span>
+                </div>
+
+                <div class="pauta-produto-meta-item">
+                  <strong>Revisão:</strong>
+                  <span tal:content="python:view.user_fullname(produto.revisor)">—</span>
+                </div>
+
+                <div class="pauta-produto-meta-item">
+                  <strong>Aprovação:</strong>
+                  <span tal:content="python:view.user_fullname(produto.aprovacao)">—</span>
+                </div>
+
+                <div class="pauta-produto-meta-item">
+                  <strong>Publicação:</strong>
+                  <span tal:content="python:view.user_fullname(produto.publicador)">—</span>
+                </div>
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+
+    </article>
+
+  </metal:main>
+
+</body>
+
+</html>

@@ -3,6 +3,7 @@
     xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
     xmlns:i18n="http://namespaces.zope.org/i18n"
     xmlns:plone="http://namespaces.plone.org/plone"
+    xmlns:browser="http://namespaces.zope.org/browser"
     i18n_domain="conasems.redacao">
 
   <i18n:registerTranslations directory="locales" />
@@ -40,6 +41,27 @@
       factory=".setuphandlers.HiddenProfiles"
       name="conasems.redacao-hiddenprofiles"
       />
+
+  <subscriber
+      for="conasems.redacao.content.marcacao.IMarcacao
+           zope.lifecycleevent.interfaces.IObjectAddedEvent"
+      handler=".subscribers.preenche_marcacao"
+  />
+
+  <utility
+      name="conasems.redacao.tipos_pauta"
+      component=".vocabularies.TiposPautaVocabulary"
+  />
+
+  <utility
+      name="conasems.redacao.canais_veiculacao"
+      component=".vocabularies.CanaisVeiculacaoVocabulary"
+  />
+
+  <utility
+      name="conasems.redacao.tipos_produto"
+      component=".vocabularies.TiposProdutoVocabulary"
+  />
 
   <!-- -*- extra stuff goes here -*- -->
 

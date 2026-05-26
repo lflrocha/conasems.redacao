@@ -1,0 +1,111 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      metal:use-macro="context/main_template/macros/master">
+
+<body>
+
+<metal:main fill-slot="main">
+
+  <link rel="stylesheet"
+        tal:attributes="href string:${portal_url}/++resource++conasems.redacao/redacao.css" />
+
+  <section class="pautas-listagem">
+
+    <header class="pautas-topo">
+      <div>
+        <h1>Pautas do dia</h1>
+      </div>
+
+      <a class="pauta-btn btn-novo"
+         tal:attributes="href string:${context/absolute_url}/pautas/++add++Pauta">
+        Nova pauta
+      </a>
+    </header>
+
+    <form method="get"
+          class="filtro-pautas"
+          tal:attributes="action request/URL">
+
+      <label for="data">Selecionar data</label>
+
+      <input type="date"
+             name="data"
+             id="data"
+             class="campo-data"
+             tal:attributes="value view/data_param"
+             onchange="this.form.submit();" />
+    </form>
+
+    <div tal:condition="not: view/pautas" class="pautas-vazio">
+      <p>Nenhuma pauta encontrada para esta data.</p>
+    </div>
+
+    <div class="pautas-lista" tal:condition="view/pautas">
+
+      <article class="pauta-card"
+               tal:repeat="pauta view/pautas">
+
+        <a class="pauta-card-link"
+           tal:attributes="href pauta/absolute_url">
+
+          <div class="pauta-hora">
+            <span tal:content="python:pauta.data.strftime('%H:%M')">
+              08:30
+            </span>
+          </div>
+
+          <div class="pauta-info">
+
+            <h2 tal:content="pauta/title">
+              Título da pauta
+            </h2>
+
+            <div class="pauta-subinfo">
+
+              <span class="pauta-data"
+                    tal:content="python:pauta.data.strftime('%d/%m/%Y')">
+                12/05/2026
+              </span>
+
+              <span class="pauta-status"
+                    tal:attributes="class python:'pauta-status pauta-status-' + view.workflow_state(pauta)"
+                    tal:content="python:view.workflow_title(pauta)">
+                Produção
+              </span>
+
+            </div>
+
+            <div class="pauta-meta">
+
+              <span tal:condition="pauta/produtor">
+                <strong>Produtor:</strong>
+                <span tal:content="python:view.user_fullname(pauta.produtor)">Produtor</span>
+              </span>
+
+              <span tal:condition="pauta/reporter">
+                <strong>Repórter:</strong>
+                <span tal:content="python:view.user_fullname(pauta.reporter)">Repórter</span>
+              </span>
+
+              <span tal:condition="pauta/tipo">
+                <strong>Tipo:</strong>
+                <span tal:content="pauta/tipo">Tipo</span>
+              </span>
+
+            </div>
+
+
+          </div>
+
+        </a>
+
+      </article>
+
+    </div>
+
+  </section>
+
+</metal:main>
+
+</body>
+</html>

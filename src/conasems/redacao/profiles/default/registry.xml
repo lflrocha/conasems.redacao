@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<registry>
+
+  <record name="conasems.redacao.controlpanel.IRedacaoSettings.tipos_pauta">
+    <field type="plone.registry.field.List">
+      <title>Tipos de pauta</title>
+      <value_type type="plone.registry.field.TextLine" />
+    </field>
+    <value>
+      <element>Stand-up</element>
+      <element>Entrevista</element>
+      <element>Reportagem</element>
+      <element>Nota</element>
+      <element>Boletim</element>
+      <element>Matéria especial</element>
+      <element>Cobertura de evento</element>
+      <element>Outro</element>
+    </value>
+  </record>
+
+  <record name="conasems.redacao.controlpanel.IRedacaoSettings.canais_veiculacao">
+    <field type="plone.registry.field.List">
+      <title>Canais de veiculação</title>
+      <value_type type="plone.registry.field.TextLine" />
+    </field>
+    <value>
+      <element>Minuto CONASEMS</element>
+      <element>CONASEMS em Pauta</element>
+      <element>Estação SUS</element>
+      <element>Saúde sem Fronteiras</element>
+      <element>CIT em Foco</element>
+      <element>Webdoc</element>
+      <element>YouTube</element>
+      <element>Instagram</element>
+      <element>Outro</element>
+    </value>
+  </record>
+
+  <record name="conasems.redacao.controlpanel.IRedacaoSettings.tipos_produto">
+    <field type="plone.registry.field.List">
+      <title>Tipos de produto</title>
+      <value_type type="plone.registry.field.TextLine" />
+    </field>
+    <value>
+      <element>Vídeo</element>
+      <element>Outro</element>
+    </value>
+  </record>
+
+</registry>

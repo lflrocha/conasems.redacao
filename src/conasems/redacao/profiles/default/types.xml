@@ -4,4 +4,6 @@
   <!--<object name="example_ct" meta_type="Dexterity FTI"/>-->
   <object name="Pauta" meta_type="Dexterity FTI"/>
   <object name="Marcacao" meta_type="Dexterity FTI"/>
+  <object name="Produto" meta_type="Dexterity FTI" />
+  <object name="Tarefa" meta_type="Dexterity FTI" />  
 </object>
