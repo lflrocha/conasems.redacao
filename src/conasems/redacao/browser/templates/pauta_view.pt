@@ -64,22 +64,22 @@
 
       <section class="pauta-section" tal:condition="context/pauta">
         <h2>Pauta</h2>
-        <p tal:content="context/pauta">Pauta</p>
+        <p tal:content="structure context/pauta/output">Pauta</p>
       </section>
 
       <section class="pauta-section" tal:condition="context/enfoque">
         <h2>Enfoque</h2>
-        <p tal:content="context/enfoque">Enfoque</p>
+        <p tal:content="structure context/enfoque/output">Enfoque</p>
       </section>
 
       <section class="pauta-section" tal:condition="context/contexto">
         <h2>Contexto</h2>
-        <p tal:content="context/contexto">Contexto</p>
+        <p tal:content="structure context/contexto/output">Contexto</p>
       </section>
 
       <section class="pauta-section" tal:condition="context/observacoes">
         <h2>Observações</h2>
-        <p tal:content="context/observacoes">Observações</p>
+        <p tal:content="structure context/observacoes/output">Observações</p>
       </section>
 
 

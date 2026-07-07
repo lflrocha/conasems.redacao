@@ -11,6 +11,9 @@ from z3c.form.browser.select import SelectFieldWidget
 
 from zope.schema.vocabulary import SimpleVocabulary
 
+from plone.app.textfield import RichText
+from plone.app.textfield.value import RichTextValue
+
 class IPauta(model.Schema):
     """Pauta jornalística."""
 
@@ -50,21 +53,21 @@ class IPauta(model.Schema):
         required=True,
     )
 
-    pauta = schema.Text(
+    pauta = RichText(
         title=u"Pauta",
         required=True,
     )
 
-    enfoque = schema.Text(
+    enfoque = RichText(
         title=u"Enfoque",
         required=False,
     )
 
-    contexto = schema.Text(
+    contexto = RichText(
         title=u"Contexto",
         required=False,
     )
-    observacoes = schema.Text(
+    observacoes = RichText(
         title=u"Observações",
         required=False,
     )
