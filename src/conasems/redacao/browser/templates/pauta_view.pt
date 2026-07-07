@@ -82,6 +82,11 @@
         <p tal:content="structure context/observacoes/output">Observações</p>
       </section>
 
+      <section class="pauta-section" tal:condition="context/cartoes">
+        <h2>Cartões</h2>
+        <p tal:content="structure context/cartoes/output">Cartões</p>
+      </section>
+
 
       <section class="pauta-section pauta-marcacoes">
 

@@ -67,10 +67,17 @@ class IPauta(model.Schema):
         title=u"Contexto",
         required=False,
     )
+    
     observacoes = RichText(
         title=u"Observações",
         required=False,
     )
+
+    cartoes = RichText(
+        title=u"Cartões",
+        required=False,
+    )
+
 
 
 @implementer(IPauta)
