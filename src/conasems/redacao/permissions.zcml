@@ -17,6 +17,10 @@
         title="conasems.redacao: Add Pauta"
     />
 
+    <permission
+        id="conasems.redacao.AddEstudio"
+        title="conasems.redacao: Add Estudio"
+    />
 
 
   </configure>

@@ -1,0 +1,94 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      metal:use-macro="context/main_template/macros/master">
+
+<body>
+
+<metal:main fill-slot="main">
+
+  <link rel="stylesheet"
+        tal:attributes="href string:${portal_url}/++resource++conasems.redacao/redacao.css" />
+
+  <article class="pauta-view">
+
+    <div class="pauta-header">
+
+      <h1 tal:content="context/title">
+        Marcação no estúdio
+      </h1>
+
+      <span class="pauta-status"
+            tal:attributes="class python:'pauta-status pauta-status-' + view.workflow_state()"
+            tal:content="python:view.workflow_title()">
+        Status
+      </span>
+
+    </div>
+
+    <div class="pauta-meta">
+
+    <div class="pauta-meta-row">
+
+      <div class="pauta-meta-item" tal:condition="context/inicio">
+        <span class="pauta-meta-label">Início</span>
+        <span class="pauta-meta-value"
+              tal:content="python:view.formata_data_hora(context.inicio)">
+          Início
+        </span>
+      </div>
+
+      <div class="pauta-meta-item" tal:condition="context/fim">
+        <span class="pauta-meta-label">Fim</span>
+        <span class="pauta-meta-value"
+              tal:content="python:view.formata_data_hora(context.fim)">
+          Fim
+        </span>
+      </div>
+
+    </div>
+    <div class="pauta-meta-row">
+
+      <div class="pauta-meta-item" tal:condition="context/produtor">
+          <span class="pauta-meta-label">Produtor</span>
+          <span class="pauta-meta-value"
+                tal:content="python:view.user_fullname(context.produtor)">
+          </span>
+      </div>
+
+      <div class="pauta-meta-item" tal:condition="context/apresentador">
+          <span class="pauta-meta-label">Apresentador</span>
+          <span class="pauta-meta-value"
+                tal:content="python:view.user_fullname(context.apresentador)">
+          </span>
+      </div>
+
+      <div class="pauta-meta-item" tal:condition="context/diretor">
+          <span class="pauta-meta-label">Diretor</span>
+          <span class="pauta-meta-value"
+                tal:content="python:view.user_fullname(context.diretor)">
+          </span>
+      </div>
+    </div>
+    </div>
+
+    <section class="pauta-section" tal:condition="context/descricao">
+      <h2>Descrição da pauta</h2>
+      <div tal:replace="structure context/descricao/output">
+        Descrição da pauta
+      </div>
+    </section>
+
+    <section class="pauta-section" tal:condition="context/observacao">
+      <h2>Observação</h2>
+      <div tal:replace="structure context/observacao/output">
+        Observação
+      </div>
+    </section>
+
+
+  </article>
+
+</metal:main>
+
+</body>
+</html>

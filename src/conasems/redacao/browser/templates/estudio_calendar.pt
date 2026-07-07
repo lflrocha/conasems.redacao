@@ -1,0 +1,106 @@
+<!-- conasems/redacao/browser/templates/estudio_view.pt -->
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      metal:use-macro="context/main_template/macros/master">
+
+<body>
+
+<metal:main fill-slot="main">
+
+  <link rel="stylesheet"
+        tal:attributes="href string:${portal_url}/++resource++conasems.redacao/redacao.css" />
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js"></script>
+
+  <section class="pautas-calendario-page">
+
+    <header class="pautas-topo">
+      <div>
+        <h1>Marcação no estúdio</h1>
+      </div>
+
+      <div class="pautas-acoes">
+        <a class="pauta-btn btn-novo"
+           tal:attributes="href string:${context/portal_url}/estudio/++add++Estudio">
+          Nova marcação
+        </a>
+      </div>
+    </header>
+
+    <div class="pautas-calendario-box">
+      <div id="estudio-calendar"
+           tal:attributes="
+             data-events-url string:${context/absolute_url}/@@estudio_json;
+             data-day-url string:${context/absolute_url}/@@estudio-do-dia">
+      </div>
+    </div>
+
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var calendarEl = document.getElementById('estudio-calendar');
+
+      if (!calendarEl) {
+        return;
+      }
+
+      var eventsUrl = calendarEl.getAttribute('data-events-url');
+      var dayUrl = calendarEl.getAttribute('data-day-url');
+
+      var calendar = new FullCalendar.Calendar(calendarEl, {
+        locale: 'pt-br',
+        initialView: 'timeGridWeek',
+        height: 'auto',
+
+        slotMinTime: '07:00:00',
+        slotMaxTime: '22:00:00',
+        nowIndicator: true,
+
+        eventTimeFormat: {
+          hour: '2-digit',
+          minute: '2-digit',
+          meridiem: false
+        },
+
+        headerToolbar: {
+          left: 'prev,next today',
+          center: 'title',
+          right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek'
+        },
+
+        buttonText: {
+          today: 'Hoje',
+          month: 'Mês',
+          week: 'Semana',
+          day: 'Dia',
+          list: 'Lista'
+        },
+
+        events: eventsUrl,
+
+        dateClick: function(info) {
+          window.location.href = dayUrl + '?data=' + info.dateStr;
+        },
+
+        eventClick: function(info) {
+          if (info.event.url) {
+            info.jsEvent.preventDefault();
+            window.location.href = info.event.url;
+          }
+        }
+
+      });
+
+      calendar.render();
+    });
+  </script>
+
+</metal:main>
+
+</body>
+</html>

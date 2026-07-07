@@ -1,0 +1,114 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      metal:use-macro="context/main_template/macros/master">
+
+<body>
+
+<metal:main fill-slot="main">
+
+  <link rel="stylesheet"
+        tal:attributes="href string:${portal_url}/++resource++conasems.redacao/redacao.css" />
+
+  <section class="pautas-listagem">
+
+    <header class="pautas-topo">
+      <div>
+        <h1>Marcações do dia</h1>
+      </div>
+
+      <a class="pauta-btn btn-novo"
+         tal:attributes="href string:${context/absolute_url}/++add++Estudio">
+        Nova marcação
+      </a>
+    </header>
+
+    <form method="get"
+          class="filtro-pautas"
+          tal:attributes="action request/URL">
+
+      <label for="data">Selecionar data</label>
+
+      <input type="date"
+             name="data"
+             id="data"
+             class="campo-data"
+             tal:attributes="value view/data_param"
+             onchange="this.form.submit();" />
+    </form>
+
+    <div tal:condition="not: view/marcacoes" class="pautas-vazio">
+      <p>Nenhuma marcação encontrada para esta data.</p>
+    </div>
+
+    <div class="pautas-lista" tal:condition="view/marcacoes">
+
+      <article class="pauta-card"
+               tal:repeat="marcacao view/marcacoes">
+
+        <a class="pauta-card-link"
+           tal:attributes="href marcacao/absolute_url">
+
+          <div class="pauta-hora">
+            <span>
+              <tal:inicio tal:content="python:view.formata_hora(marcacao.inicio)" />
+              <br />
+              <small>às</small>
+              <br />
+              <tal:fim tal:content="python:view.formata_hora(marcacao.fim)" />
+            </span>
+          </div>
+
+          <div class="pauta-info">
+
+            <h2 tal:content="marcacao/title">
+                Título
+            </h2>
+
+
+            <div class="pauta-subinfo">
+
+              <span class="pauta-data"
+                    tal:content="python:view.formata_data(marcacao.inicio)">
+              </span>
+
+              <span class="pauta-status"
+                    tal:attributes="class python:'pauta-status pauta-status-' + view.workflow_state(marcacao)"
+                    tal:content="python:view.workflow_title(marcacao)">
+                Produção
+              </span>
+
+            </div>
+
+            <div class="pauta-meta">
+
+              <span tal:condition="marcacao/produtor">
+                <strong>Produtor:</strong>
+                <span tal:content="python:view.user_fullname(marcacao.produtor)">Produtor</span>
+              </span>
+
+              <span tal:condition="marcacao/diretor">
+                <strong>Diretor:</strong>
+                <span tal:content="python:view.user_fullname(marcacao.diretor)">Diretor</span>
+              </span>
+
+              <span tal:condition="marcacao/apresentador">
+                <strong>Apresentador:</strong>
+                <span tal:content="python:view.user_fullname(marcacao.apresentador)">Apresentador</span>
+              </span>
+
+            </div>
+
+          </div>
+
+        </a>
+
+      </article>
+
+    </div>
+
+  </section>
+
+</metal:main>
+
+</body>
+</html>

@@ -13,6 +13,9 @@
     <type type_id="Marcacao">
       <bound-workflow workflow_id="conasems_marcacao_workflow" />
     </type>
+    <type type_id="Estudio">
+      <bound-workflow workflow_id="conasems_marcacao_workflow" />
+    </type>
   </bindings>
 
 

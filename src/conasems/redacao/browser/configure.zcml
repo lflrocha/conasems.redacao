@@ -85,4 +85,35 @@
   />
 
 
+  <browser:page
+      name="estudio-calendario"
+      for="Products.CMFPlone.interfaces.IPloneSiteRoot"
+      class=".estudio_calendar.EstudioCalendarView"
+      template="templates/estudio_calendar.pt"
+      permission="zope2.View"
+  />
+
+  <browser:page
+      name="estudio_json"
+      for="Products.CMFPlone.interfaces.IPloneSiteRoot"
+      class=".estudio_json.EstudioJsonView"
+      permission="zope2.View"
+  />
+
+  <browser:page
+      name="estudio_view"
+      for="conasems.redacao.content.estudio.IEstudio"
+      class=".estudio_marcacao.EstudioMarcacaoView"
+      template="templates/estudio_marcacao_view.pt"
+      permission="zope2.View"
+  />
+
+  <browser:page
+      name="estudio-do-dia"
+      for="Products.CMFCore.interfaces._content.IFolderish"
+      class=".estudio_dia.EstudioDiaView"
+      template="templates/estudio_dia.pt"
+      permission="zope2.View"
+  />
+
 </configure>

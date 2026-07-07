@@ -171,6 +171,12 @@ a:hover {
 .pauta-status-em_pauta { background: #16a34a !important; }
 .pauta-status-arquivada { background: #1f2937 !important; }
 
+
+.pauta-status-planejado { background: #6b7280 !important; }
+.pauta-status-agendado { background: #16a34a !important; }
+.pauta-status-realizado { background: #1f2937 !important; }
+
+
 /* BOTÕES */
 
 
@@ -912,4 +918,14 @@ a:hover {
     grid-template-columns: 1fr;
   }
 
+}
+
+.pauta-meta-row {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 18px;
+}
+
+.pauta-meta-row:last-child {
+    margin-bottom: 0;
 }
