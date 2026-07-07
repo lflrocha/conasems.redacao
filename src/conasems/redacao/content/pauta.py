@@ -45,6 +45,11 @@ class IPauta(model.Schema):
         required=True,
     )
 
+    local = schema.TextLine(
+        title=u"Local",
+        required=True,
+    )
+
     pauta = schema.Text(
         title=u"Pauta",
         required=True,

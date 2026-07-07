@@ -50,6 +50,14 @@
           </span>
         </div>
 
+        <div class="pauta-meta-item" tal:condition="context/local">
+          <span class="pauta-meta-label">Local</span>
+          <span class="pauta-meta-value" tal:content="context/local">
+            Local
+          </span>
+        </div>
+
+
       </div>
 
 

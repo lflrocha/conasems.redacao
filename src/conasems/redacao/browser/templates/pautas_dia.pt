@@ -92,6 +92,11 @@
                 <span tal:content="pauta/tipo">Tipo</span>
               </span>
 
+              <span tal:condition="pauta/local">
+                <strong>Local:</strong>
+                <span tal:content="pauta/local">Local</span>
+              </span>
+
             </div>
 
 
